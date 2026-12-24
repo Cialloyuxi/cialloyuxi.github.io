@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test · 旋轮线实验 — Yuxi 的个人博客</title>
+<meta name="description" content="一个可调节半径和笔尖位置的旋轮线实验。">
+<link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="journal.css">
+<script src="roulette.js"></script>
+<style>
+.experiment{max-width:890px}
+.lab{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center;margin:24px 0 36px}
+canvas{width:100%;height:auto;display:block;box-shadow:0 8px 24px #0e284a21}
+.controls label{justify-content:space-between;font-size:16px;color:var(--ink)}
+.controls input{width:100%;margin:14px 0 25px}
+.controls output{color:var(--blue);text-align:right}
+#save{padding:10px 18px;background:var(--blue);color:#fff;border-radius:4px}
+#reset{padding:10px}
+.experiment h2{font-size:24px}
+@media(max-width:740px){.lab{grid-template-columns:1fr;gap:22px}.lab canvas{max-width:410px;justify-self:center}.controls input{margin-bottom:17px}}
+</style></head>
+<body>
+<header class="wrap"><a class="brand" href="index.html"><img src="orbit.svg" alt="" width="40" height="40">Yuxi<span>.</span></a><a class="back" style="margin:0" href="index.html#work">← 返回文章索引</a></header>
+<main class="wrap">
+<article class="experiment">
+<div class="meta">实验日志 &nbsp; / &nbsp; 测试样例 <time class="mono" datetime="2026-12-24">2026.12.24</time></div>
+<h1>Test · 旋轮线实验</h1>
+<p>把笔尖固定在一个小圆上，让它沿着大圆的内壁滚动。拖动滑块，试着把这朵花变成一枚星形徽章。</p>
+<div class="lab">
+<canvas width="1440" height="1440" role="img" aria-label="根据半径比和笔尖位置绘制的多层旋轮线"></canvas>
+<div class="controls">
+<label for="radius">大圆与小圆的半径比 <output id="ratio" for="radius"></output></label>
+<input type="range" id="radius" min="7" max="23" value="11">
+<label for="pen">笔尖距圆心 <output id="length" for="pen"></output></label>
+<input type="range" id="pen" min="0" max="200" value="148">
+<div class="links"><button id="save">保存图案 ↓</button><button id="reset">重置参数</button></div>
+</div></div>
+<h2>一笔能画出几瓣花？</h2>
+<p>把半径比从 11∶3 改成 12∶2，图案就会从 11 瓣变成 6 瓣。原因藏在约分里。12∶2 约成 6∶1，小圆绕完一周，笔尖已经回到起点。</p>
+<p>再把笔尖距圆心调到 0%。笔尖恰好落在小圆中心，轨迹只剩一个圆。调到 100% 时，最外层的笔尖落在圆周上。超过 100%，花瓣尖端就会弯出小圈。</p>
+<p>这张图把 26 条轨迹叠在一起，每一层都把笔尖往回收一点，再转一个小角度。</p>
+</article>
+</main>
+<footer class="wrap"><span class="mono">© 2026 &nbsp; CIALLOYUXI</span><a href="index.html#work">更多文章 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), radius=$('#radius'),pen=$('#pen');
+function draw(){
+ const n=Number(radius.value), length=Number(pen.value);
+ $('#ratio').value=n+' ∶ '+(n%3===0?2:3);
+ $('#length').value=length+'%';
+ radius.setAttribute('aria-valuetext',$('#ratio').value);
+ pen.setAttribute('aria-valuetext',$('#length').value);
+ drawRoulette(canvas,n,length);
+}
+radius.oninput=pen.oninput=draw;
+$('#reset').onclick=()=>{radius.value=11;pen.value=148;draw()};
+$('#save').onclick=()=>canvas.toBlob(b=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download='Yuxi-Test-'+radius.value+'-'+pen.value+'.png';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+});
+draw();
+</script>
+</body></html>

@@ -3,65 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciallo, I’m Yuxi. — 代码画册</title>
-<meta name="description" content="Yuxi 的代码画册。翻开第一张作品《星夜花窗》，点亮圣诞树，写一张会下雪的贺卡。">
-<meta property="og:image" content="https://cialloyuxi.github.io/glass.webp">
+<title>Ciallo, I’m Yuxi. — Yuxi 的个人博客</title>
+<meta name="description" content="Yuxi 的个人博客，收集代码画册、实验日志、体育运动与旅行经历。">
 <link rel="icon" href="orbit.svg">
-<link rel="stylesheet" href="paper.css">
-<script defer src="sketch.js"></script>
+<link rel="stylesheet" href="journal.css">
+<script defer src="posts.js"></script>
+<script defer src="journal.js"></script>
 </head>
 <body id="top">
+<canvas id="weather" aria-hidden="true"></canvas>
 <header class="wrap">
- <a class="brand" href="#top"><img src="orbit.svg" alt="" width="40" height="40">Yuxi<span>.</span></a>
- <nav aria-label="主导航"><a href="#work">作品</a><a href="#notes">手记</a><button id="about">关于</button><a href="https://github.com/Cialloyuxi" class="external">GitHub <span>↗</span></a></nav>
+ <a class="brand" href="index.html"><img src="orbit.svg" alt="" width="40" height="40">Yuxi<span>.</span></a>
+ <nav aria-label="主导航"><a href="#work">栏目</a><a href="#tags">标签</a><button id="about">关于</button><a href="https://github.com/Cialloyuxi" class="external">GitHub ↗</a>
+ <button id="flakes" aria-label="飘雪" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.6" aria-hidden="true"><path id="arm" d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3"/><use href="#arm" transform="rotate(60 12 12)"/><use href="#arm" transform="rotate(120 12 12)"/></svg><span>飘雪</span></button></nav>
 </header>
-<main>
- <section id="work" class="wrap opening">
+<main class="wrap">
+ <div id="home">
+ <section class="opening">
   <div class="hello">
-   <div class="mono tag"><i></i>CREATIVE CODING &nbsp; / &nbsp; 代码画册</div>
+   <div class="mono tag"><i></i>YUXI’S JOURNAL &nbsp; / &nbsp; 个人博客</div>
    <h1 lang="en">Ciallo<span class="comma">,</span><br>I’m <em>Yuxi<svg viewBox="0 0 220 31" aria-hidden="true"><path d="M3 24 Q78 1 213 9 Q151 7 67 26" /></svg></em>.</h1>
-   <p>我用代码画画，第一张画的是圣诞树。<br>点亮树顶的星，给喜欢的人写张贺卡吧。</p>
-   <div class="actions"><a class="go" href="tree.html">打开圣诞树 <span>↗</span></a><a class="under" href="#notes">看看怎么画的 <span>↓</span></a></div>
+   <p>这里记下我做的小实验、写的代码，<br>还有运动时的片刻和旅途中的风景。</p>
   </div>
-  <div class="art">
-   <svg class="orbit" aria-hidden="true" viewBox="-330 -330 660 660"><g id="graph"></g></svg>
-   <a href="tree.html" class="polaroid" aria-label="打开互动作品《星夜花窗》">
-    <div class="print"><img width="990" height="1320" src="glass.webp" alt="金线勾出六层翡翠色玻璃树枝，八芒星照亮雪村。" fetchpriority="high"><b class="shine"></b></div>
-    <div class="caption"><span>星夜花窗</span><i>Midnight Glass</i><span class="mono">Nº 01</span></div>
-   </a>
-   <svg class="stamp" viewBox="0 0 124 124" aria-hidden="true">
-    <defs><path id="circle" d="M62 62m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
-    <circle cx="62" cy="62" r="57" stroke-width="2.5"/><circle cx="62" cy="62" r="53"/><circle cx="62" cy="62" r="37"/>
-    <text><textPath href="#circle" textLength="269">YUXI · WINTER EDITION · DEC 2026 · </textPath></text>
-    <g id="crystal" transform="translate(62 62)" stroke-width="2.6" stroke-linecap="round"></g>
-   </svg>
-  </div>
+  <img class="landscape" src="winter.svg" width="680" height="365" alt="纸飞机越过蓝色雪山和松林，山脚有一间橙色小屋。">
  </section>
- <section id="notes" class="wrap notes">
-  <div class="sectionhead mono"><span>01 &nbsp; / &nbsp; 作品手记</span><span class="date">24 DEC 2026</span></div>
-  <div class="story">
-   <div>
-    <h2>星夜花窗</h2>
+ <section id="work" aria-label="文章索引">
+  <div class="bar"><h2>文章索引</h2><span class="mono" id="count" role="status"></span></div>
+  <div id="categories" class="filters" role="group" aria-label="按栏目筛选"></div>
+  <div class="tagbar" id="tags"><span class="mono">标签</span><div class="filters" id="tagButtons" role="group" aria-label="按标签筛选"></div><button id="reset" hidden>清除筛选 ×</button></div>
+  <div id="entries"></div>
+  <noscript>请启用 JavaScript 进行筛选。也可直接打开 <a href="tree.html">星夜花窗</a> 或 <a href="test.html">Test · 旋轮线实验</a>。</noscript>
+ </section>
+ </div>
+ <article id="reading" hidden>
+   <a class="back" href="#work">← 返回索引</a>
+   <div id="post"></div>
+   <section id="glassNotes" hidden>
+    <h1>星夜花窗</h1>
     <i class="sub">Midnight Glass</i>
     <p>想把冬夜里亮着灯的窗户，画成一棵树。先用两条贝塞尔曲线围出一片玻璃，再沿着树干铺开六层。每一层都用同一条曲线挂灯和玻璃球，树枝变宽的时候，灯也跟着走。</p>
+    <div class="demo">
+     <div class="mono">FIG. 01 &nbsp; / &nbsp; 枝叶实验</div>
+     <svg viewBox="0 0 420 202" role="img" aria-label="拖动滑块，观察贝塞尔曲线的弯曲程度和灯串的位置"><g id="branches"></g></svg>
+     <label>枝叶弧度 <input id="bend" type="range" min="0" max="100" value="60"><output for="bend">60</output></label>
+    </div>
     <p>点一下树顶的星，试试熄灯后的夜色。还可以换上自己的祝福，把会下雪的贺卡发给朋友。</p>
-    <div class="resources"><a download href="MidnightGlass-MATLAB.zip">MATLAB 源码 ↓</a><a href="MidnightGlass.mp4">播放短片 ↗</a><a href="https://gitee.com/slandarer/matlab---XMAS">灵感出处 ↗</a></div>
-   </div>
-   <div class="demo">
-    <div class="mono">FIG. 01 &nbsp; / &nbsp; 枝叶实验</div>
-    <svg viewBox="0 0 420 202" role="img" aria-label="拖动滑块，观察贝塞尔曲线的弯曲程度和灯串的位置"><g id="branches"></g></svg>
-    <label>枝叶弧度 <input id="bend" type="range" min="0" max="100" value="60"><output for="bend">60</output></label>
-   </div>
-  </div>
- </section>
+    <div class="resources"><a href="tree.html">打开圣诞树 ↗</a><a download href="MidnightGlass-MATLAB.zip">MATLAB 源码 ↓</a><a href="MidnightGlass.mp4">播放短片 ↗</a><a href="https://gitee.com/slandarer/matlab---XMAS">灵感出处 ↗</a></div>
+   </section>
+ </article>
 </main>
 <footer class="wrap"><span class="mono">© 2026 &nbsp; CIALLOYUXI</span><a href="#top">回到页首 ↑</a></footer>
 <dialog aria-labelledby="about-name">
  <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
  <img src="orbit.svg" alt="" width="64" height="64">
  <h2 id="about-name">Ciallo, I’m <em>Yuxi.</em></h2>
- <p>这里是我的代码画册。我喜欢把数学里的曲线变成可以触碰、调节和分享的小作品。</p>
- <p>画册从一棵用 MATLAB 和 Canvas 画的圣诞树开始。想看看背后的代码，可以从这里翻起。</p>
+ <p>欢迎来我的个人博客。这里放得下一个能玩的程序、一篇实验日志，也留了地方给运动和旅行。</p>
+ <p>第一篇是《星夜花窗》。如果你也喜欢用代码画画，可以去看看它的绘制过程。</p>
  <a class="under" href="https://github.com/Cialloyuxi/cialloyuxi.github.io">在 GitHub 查看源码 ↗</a>
 </dialog>
 </body></html>
