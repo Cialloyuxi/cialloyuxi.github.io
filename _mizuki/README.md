@@ -10,3 +10,5 @@
 - 个人简介页在 `src/content/spec/about.md`，弹窗在 `src/layouts/Layout.astro` 的 profileCard 中。侧栏近况在 `src/config/announcementConfig.ts`。
 - 作品清单在 `src/data/projects.ts`，独立互动页和附件在 `public/`。
 - 本地验证运行 `pnpm build`，再运行 `pnpm preview`。Vercel 使用项目目录的 vercel.json 构建并发布 dist。
+
+正式站点为 [cialloyuxi.vercel.app](https://cialloyuxi.vercel.app/)。GitHub 仓库内，Vercel 使用 main 分支的 `_mizuki` 目录。旧版 GitHub Pages 保留在根目录，两者发布内容独立。
