@@ -70,18 +70,44 @@ label{gap:14px;font-size:14px;color:var(--blue)}
 input{min-width:0;flex:1;accent-color:var(--blue);cursor:ew-resize}
 output{font:15px var(--mono);min-width:3ch}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px}
-dialog{width:min(460px,90vw);background:var(--paper);color:inherit;border:1px solid var(--ink);padding:40px;box-shadow:6px 6px var(--blue)}
-dialog::backdrop{background:#1b273f66;backdrop-filter:blur(6px)}
-dialog h2{font:normal 39px/1.15 var(--serif);letter-spacing:-.04em;margin:10px 0}
-.close{position:absolute;right:22px;top:10px;font-size:30px}
 @media(max-width:900px){.wrap{width:89vw}.hello p{font-size:15px;letter-spacing:0}.opening{grid-template-columns:46% 54%}.tagbar{gap:10px}#entries{gap:30px 22px}}
 @media(max-width:740px){
 header{height:66px}.brand{font-size:25px}.brand img{width:31px;height:31px;margin-right:6px}nav{font-size:14px;gap:17px}.external{display:none}#flakes{padding:7px}#flakes span{display:none}
 .opening{display:flex;flex-direction:column;align-items:stretch;padding:35px 0 14px}.mono{font-size:10px}.tag{letter-spacing:1px}.hello p{margin:18px 0 0;line-height:1.8}
 .hello h1{font-size:clamp(56px,14vw,82px);margin:.29em 0 .4em}.landscape{width:min(103%,455px);align-self:center;margin:0}
 #work{padding:20px 0 40px}.bar{margin-bottom:12px}h2,h3{font-size:25px}#categories{justify-content:space-between;gap:5px}#categories button{font-size:14px}#categories button span,.tagbar>.mono{display:none}.tagbar{margin:14px 0 20px}#tagButtons{gap:7px}#tagButtons button{font-size:12px;padding:3px 10px}#tagButtons button span{display:none}
-#entries{grid-template-columns:1fr;gap:34px}.meta{margin:12px 0 5px}.entry p{font-size:14px;line-height:1.8}.cover{aspect-ratio:1.85}.demo{padding:18px}dialog{padding:27px}
+#entries{grid-template-columns:1fr;gap:34px}.meta{margin:12px 0 5px}.entry p{font-size:14px;line-height:1.8}.cover{aspect-ratio:1.85}.demo{padding:18px}
 #reading,.experiment{margin:25px auto 48px}
 }
 @media(max-width:370px){nav{gap:11px}.brand img{width:26px}.hello p{font-size:14px}#categories button{font-size:12px}#tagButtons button{padding:3px 7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#about[data-current]{color:var(--blue)}
+#post figure{margin:26px 0}
+#post figure img{display:block;width:100%;height:auto}
+#post figcaption,.byline,.signature{color:#55627b;font-size:14px;letter-spacing:.04em}
+#post figcaption{text-align:center;margin:8px auto 0}
+#post.letter{font-family:'Songti SC','Source Han Serif SC','STSong',SimSun,serif}
+.letter h1{font-weight:500}
+.letter p{color:#283447;line-height:2.1;font-size:18px;letter-spacing:.025em}
+.letter p:nth-of-type(2){color:var(--blue);font-size:1.33em;margin-top:.6em}
+.signature{border-bottom:1px solid var(--line);padding:16px 0 30px;margin-bottom:12px;text-align:right}
+#categories{column-gap:clamp(15px,2.1vw,30px)}
+@media(min-width:1000px){
+ #entries:has(.entry:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 26px}
+ #entries:has(.entry:nth-child(3)) h3{font-size:25px}
+}
+@media(min-width:741px) and (max-width:969px){
+ #categories{justify-content:space-between;gap:6px}
+ #categories button{font-size:14px}
+ #categories button span{margin-left:3px;font-size:10px}
+}
+@media(max-width:740px){
+ #categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;border:0}
+ #categories button{border:1px solid #c5cdd9;padding:7px 0;background:#fdfcf780;border-radius:3px}
+ #categories [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+ #categories [aria-pressed=true]:after{display:none}
+ .letter p{font-size:16px;line-height:2}.letter p:nth-of-type(2){font-size:18px}
+ .signature,.byline{font-size:13px}footer{font-size:12px}
+}
+@media(max-width:370px){nav{gap:9px;font-size:13px}.brand img{margin-right:3px}}

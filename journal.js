@@ -78,7 +78,11 @@ function display(){
     const empty=el('div',null,{class:'empty'});
     const back=el('button','查看全部文章 ↗');
     back.onclick=()=>{apply('','');$('#categories button').focus()};
-    const msg=category && tag ? '「'+category+'」下还没有带 #'+tag+' 标签的文章。' : '「'+(category||tag)+'」还没有文章。';
+    const intros = {
+      '摄影日记':'还没有发布照片。第一张照片和它背后的故事，会一起出现在这里。',
+      '生活感想':'这里留给生活里值得记下来的一句话、一件事，或一篇长文。'
+    };
+    const msg=category && tag ? '「'+category+'」下还没有带 #'+tag+' 标签的文章。' : intros[category] || '「'+(category||tag)+'」还没有文章。';
     empty.append(el('p',msg),back); $('#entries').append(empty);
   }
 }
@@ -91,11 +95,26 @@ function route(){
     document.title=p.title+' — Yuxi 的个人博客';
     $('#reading .back').href=listURL();
     $('#post').replaceChildren(metadata(p));
+    $('#post').classList.toggle('letter',p.id==='yuxi');
+    $('#about').toggleAttribute('data-current',p.id==='yuxi');
     $('#glassNotes').hidden=p.id!=='glass';
     if(p.id!=='glass'){
       $('#post').append(el('h1',p.title));
-      if(p.cover)$('#post').append(el('img',null,{src:p.cover,alt:'',style:'width:100%'}));
-      for(const text of p.body||[p.summary]) $('#post').append(el('p',text));
+      if(p.byline) $('#post').append(el('div',p.byline,{class:'byline'}));
+      const addPhoto = photo => {
+        const frame=el('figure');
+        frame.append(el('img',null,{src:photo.src,alt:photo.alt||'',loading:'lazy'}));
+        if(photo.caption) frame.append(el('figcaption',photo.caption));
+        $('#post').append(frame);
+      };
+      if(p.cover) addPhoto({src:p.cover,alt:p.alt});
+      for(const part of p.body||[p.summary]){
+        if(typeof part==='string') $('#post').append(el('p',part));
+        else if(part && part.src) addPhoto(part);
+      }
+      if(p.id==='yuxi'){
+        $('#post').append(el('div','ChatGPT · 这是那次长谈留给我的印象。',{class:'signature'}));
+      }
       if (p.url) $('#post').append(el('a','打开项目 ↗',{href:p.url,class:'under'}));
     }
     window.scrollTo(0,0);
@@ -103,18 +122,13 @@ function route(){
     const params=new URLSearchParams(query);
     category=columns.includes(params.get('category'))?params.get('category'):'';
     tag=tags.includes(params.get('tag'))?params.get('tag'):'';
-    document.title=homeTitle;display();
+    $('#about').removeAttribute('data-current');document.title=homeTitle;display();
     if(part==='work'||part==='tags')$('#'+part).scrollIntoView();
     else if(part==='top')window.scrollTo(0,0);
   }
 }
 window.addEventListener('hashchange',route);
 route();
-$('#about').onclick = () => $('dialog').showModal();
-$('dialog').onclick = e => {
- const box = e.target.getBoundingClientRect();
- if (e.target === $('dialog') && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) e.target.close();
-};
 const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('');
 function drawBranch(){
  const value = Number($('#bend').value), d = value * .76;
