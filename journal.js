@@ -86,7 +86,54 @@ function display(){
     empty.append(el('p',msg),back); $('#entries').append(empty);
   }
 }
+const profile = $('#profileCard');
+const about = $('#about');
+const profileHash = about.hash;
+let underneath;
+about.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  underneath = {hash:location.hash, title:document.title};
+  history.pushState({profileFrom: location.hash}, '', profileHash);
+  route();
+});
+profile.addEventListener('click', e => {
+  if(e.target !== profile) return;
+  const r = profile.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismissProfile();
+});
+function dismissProfile(){
+  if(!profile.open) return;
+  profile.close();
+  if(history.state?.profileFrom !== undefined) history.back();
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    route();
+    about.focus({preventScroll:true});
+  }
+}
+profile.querySelector('.dismiss button').onclick = dismissProfile;
+profile.addEventListener('cancel', e => { e.preventDefault(); dismissProfile(); });
 function route(){
+  if(location.hash === profileHash){
+    if(!underneath){
+      if(!$('#entries').childElementCount) display();
+      underneath = {hash:'', title:homeTitle};
+    }
+    document.title='个人简介 — Yuxi 的个人博客';
+    profile.showModal();
+    profile.scrollTop=0;
+    return;
+  }
+  if(profile.open) profile.close();
+  if(underneath){
+    const previous=underneath;
+    underneath=null;
+    if(previous.hash===location.hash){
+      document.title=previous.title;
+      return;
+    }
+  }
   const [part,query]=location.hash.slice(1).split('?');
   const id=part==='notes'?'glass':part.startsWith('post/')?part.slice(5):null;
   const p=all.find(row=>encodeURIComponent(row.id)===id);
@@ -96,7 +143,6 @@ function route(){
     $('#reading .back').href=listURL();
     $('#post').replaceChildren(metadata(p));
     $('#post').classList.toggle('letter',p.id==='yuxi');
-    $('#about').toggleAttribute('data-current',p.id==='yuxi');
     $('#glassNotes').hidden=p.id!=='glass';
     if(p.id!=='glass'){
       $('#post').append(el('h1',p.title));
@@ -122,7 +168,7 @@ function route(){
     const params=new URLSearchParams(query);
     category=columns.includes(params.get('category'))?params.get('category'):'';
     tag=tags.includes(params.get('tag'))?params.get('tag'):'';
-    $('#about').removeAttribute('data-current');document.title=homeTitle;display();
+    document.title=homeTitle;display();
     if(part==='work'||part==='tags')$('#'+part).scrollIntoView();
     else if(part==='top')window.scrollTo(0,0);
   }

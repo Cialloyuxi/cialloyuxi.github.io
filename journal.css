@@ -82,7 +82,6 @@ header{height:66px}.brand{font-size:25px}.brand img{width:31px;height:31px;margi
 @media(max-width:370px){nav{gap:11px}.brand img{width:26px}.hello p{font-size:14px}#categories button{font-size:12px}#tagButtons button{padding:3px 7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#about[data-current]{color:var(--blue)}
 #post figure{margin:26px 0}
 #post figure img{display:block;width:100%;height:auto}
 #post figcaption,.byline,.signature{color:#55627b;font-size:14px;letter-spacing:.04em}
@@ -111,3 +110,47 @@ header{height:66px}.brand{font-size:25px}.brand img{width:31px;height:31px;margi
  .signature,.byline{font-size:13px}footer{font-size:12px}
 }
 @media(max-width:370px){nav{gap:9px;font-size:13px}.brand img{margin-right:3px}}
+
+/* Personal introduction */
+html:has(#profileCard[open]){overflow:hidden}
+#profileCard{width:min(590px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:8px;color:var(--ink);background:var(--paper);box-shadow:0 22px 85px #06143240,0 5px 0 #214ab8;overscroll-behavior:contain}
+#profileCard::backdrop{background:#0c1b3659;backdrop-filter:blur(5px)}
+.profile-sheet{position:relative;padding:32px 42px 33px;background:radial-gradient(#355b9415 .75px,transparent 1px) 0 0/16px 16px}
+.dismiss{position:absolute;right:21px;top:19px}
+.dismiss button{width:38px;height:38px;font:26px/1 var(--serif);border-radius:50%;color:var(--blue)}
+.dismiss button:hover{background:#224dc112}
+.profile-mark,.profile-row{display:flex;align-items:center;color:var(--blue);gap:10px}
+.profile-mark{letter-spacing:2px;font-weight:600}
+#profileTitle{font-size:34px;margin:12px 0 8px;letter-spacing:.06em}
+.profile-sheet section+section{margin-top:22px;padding-top:20px;border-top:1px solid #224dc135}
+.profile-sheet p,.profile-sheet ul{font-size:16px;line-height:1.85;margin:6px 0 0;color:#313d52}
+.profile-sheet h3{font-size:23px;margin:0 6px 0 0;color:var(--ink);letter-spacing:.05em}
+.profile-row span{font:13px/1.5 var(--mono);border:1px solid #afc1eb;background:#edf2ff;padding:2px 10px;border-radius:20px}
+.profile-sheet blockquote{margin:12px 0 0;padding-left:9px;border-left:2px solid #ea7845;color:var(--blue);font:600 19px/1.6 'Songti SC',SimSun,serif}
+.profile-sheet ul{padding:0;list-style:none}
+.profile-sheet li{display:flex;align-items:baseline;gap:11px}
+.profile-sheet li:before{content:"";width:7px;height:7px;align-self:center;background:#5b83cf;border-radius:50%;flex-shrink:0}
+.profile-sheet li:last-child{display:block;padding-left:18px;position:relative}
+.profile-sheet li:last-child:before{position:absolute;top:.73em;left:0;background:#ea7845}
+.profile-sheet strong{font-weight:600;color:var(--blue)}
+.profile-sign{position:absolute;right:38px;bottom:40px;color:var(--blue);width:125px;transform:rotate(-6deg);pointer-events:none}
+.profile-sign svg{width:100%;display:block}
+.profile-sign i{display:block;text-align:center;font:bold italic 35px/1 var(--serif);letter-spacing:-1.4px}
+@media(max-width:540px){
+ .profile-sheet{padding:22px 23px 24px}
+ .dismiss{right:12px;top:13px}
+ #profileTitle{font-size:28px;margin:9px 0 7px}
+ .profile-sheet p,.profile-sheet ul{font-size:15px;line-height:1.8}
+ .profile-sheet h3{font-size:21px}
+ .profile-sheet blockquote{font-size:17px;margin-top:9px}
+ .profile-sheet section+section{margin-top:17px;padding-top:16px}
+ .profile-row{gap:7px}
+ .profile-row span{font-size:12px;padding:2px 8px}
+ .profile-sign{bottom:62px;right:22px;width:93px}
+ .profile-sign i{font-size:28px}
+}
+@media(max-width:359px){.profile-sign{display:none}.profile-sheet{padding-inline:17px}}
+@media(prefers-reduced-motion:no-preference){
+ #profileCard[open]{animation:unfold .2s ease-out}
+ @keyframes unfold{from{opacity:0;transform:translateY(-10px)}}
+}

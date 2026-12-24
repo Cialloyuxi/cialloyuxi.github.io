@@ -6,15 +6,15 @@
 <title>Ciallo, I’m Yuxi. — Yuxi 的个人博客</title>
 <meta name="description" content="Yuxi 的个人博客，写代码、做实验，记录摄影、运动、旅行和生活感想。">
 <link rel="icon" href="orbit.svg">
-<link rel="stylesheet" href="journal.css?v=3">
+<link rel="stylesheet" href="journal.css?v=4">
 <script defer src="posts.js?v=3"></script>
-<script defer src="journal.js?v=3"></script>
+<script defer src="journal.js?v=4"></script>
 </head>
 <body id="top">
 <canvas id="weather" aria-hidden="true"></canvas>
 <header class="wrap">
  <a class="brand" href="index.html"><img src="orbit.svg" alt="" width="40" height="40">Yuxi<span>.</span></a>
- <nav aria-label="主导航"><a href="#work">栏目</a><a href="#tags">标签</a><a id="about" href="#post/yuxi">个人简介</a><a href="https://github.com/Cialloyuxi" class="external">GitHub ↗</a>
+ <nav aria-label="主导航"><a href="#work">栏目</a><a href="#tags">标签</a><a id="about" href="#profile" aria-haspopup="dialog" aria-controls="profileCard">个人简介</a><a href="https://github.com/Cialloyuxi" class="external">GitHub ↗</a>
  <button id="flakes" aria-label="飘雪" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.6" aria-hidden="true"><path id="arm" d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3"/><use href="#arm" transform="rotate(60 12 12)"/><use href="#arm" transform="rotate(120 12 12)"/></svg><span>飘雪</span></button></nav>
 </header>
 <main class="wrap">
@@ -53,4 +53,38 @@
  </article>
 </main>
 <footer class="wrap"><span class="mono">© 2026 &nbsp; CIALLOYUXI</span><a href="https://github.com/Cialloyuxi/cialloyuxi.github.io">GitHub ↗</a><a href="#top">回到页首 ↑</a></footer>
+<dialog id="profileCard" aria-labelledby="profileTitle">
+ <div class="profile-sheet">
+  <div class="dismiss"><button type="button" aria-label="关闭个人简介" autofocus>×</button></div>
+  <section>
+   <div class="profile-mark mono"><img src="orbit.svg" width="25" height="25" alt="">YUXI’S JOURNAL</div>
+   <h2 id="profileTitle">个人简介</h2>
+   <p>目前，我是西安交通大学能源动力工程专业的本科生。</p>
+   <p>这里会存放我的一些 idea 和生活感想，也会写下我对一些事情的复盘，记录自己的成长。</p>
+   <p>我还是个练习生，有做得不好的地方，请指出来。</p>
+  </section>
+  <section>
+   <div class="profile-row"><h3>性格方面</h3><span>INFP</span><span>天蝎座</span></div>
+   <p>我希望自己能像金庸笔下的杨过那样，爱憎分明。</p>
+   <blockquote>“大苦大悲，好过不苦不悲。”</blockquote>
+  </section>
+  <section>
+   <h3>现阶段的我</h3>
+   <ul>
+    <li>AI 相关知识学习中</li>
+    <li>论文准备中</li>
+    <li>美赛备战中</li>
+    <li>预计 <strong>2027 年</strong>参加计算机考研</li>
+   </ul>
+  </section>
+  <div class="profile-sign" aria-hidden="true">
+   <svg viewBox="0 0 145 55" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <path d="M2 46C55 52 73 10 44 16S39 64 101 23" stroke-dasharray="4 4"/>
+    <path d="M89 18L141 3L108 36L103 23Z" fill="var(--paper)" stroke-width="1.6"/>
+    <path d="M103 23L141 3L102 36Z" fill="#9dbbee"/>
+   </svg>
+   <i>Yuxi.</i>
+  </div>
+ </div>
+</dialog>
 </body></html>

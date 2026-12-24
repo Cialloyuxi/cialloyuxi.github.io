@@ -1,6 +1,6 @@
 # Yuxi 的个人博客
 
-[打开主页](https://cialloyuxi.github.io/) · [个人简介](https://cialloyuxi.github.io/#post/yuxi) · [星夜花窗](https://cialloyuxi.github.io/tree.html) · [Test · 旋轮线实验](https://cialloyuxi.github.io/test.html)
+[打开主页](https://cialloyuxi.github.io/) · [个人简介](https://cialloyuxi.github.io/#profile) · [我眼中的 Yuxi](https://cialloyuxi.github.io/#post/yuxi) · [星夜花窗](https://cialloyuxi.github.io/tree.html) · [Test · 旋轮线实验](https://cialloyuxi.github.io/test.html)
 
 HTML、CSS 和 JavaScript 静态站点。GitHub Pages 从 main 分支根目录发布。双击 index.html 可在本地预览。
 
@@ -26,7 +26,8 @@ HTML、CSS 和 JavaScript 静态站点。GitHub Pages 从 main 分支根目录�
 
 ## 维护栏目
 
-- 个人简介的固定链接是 `#post/yuxi`。在 posts.js 中编辑 id 为 yuxi 的条目即可更新正文。正文以一封信的形式记录了 ChatGPT 对 Yuxi 的个人印象。
+- 右上角的个人简介卡片使用 `#profile`。在 index.html 的 `profileCard` 中更新自我介绍、性格和近期计划。
+- 文章索引中的《我眼中的 Yuxi》仍使用 `#post/yuxi`，可单独在 posts.js 中编辑。
 - 摄影日记和生活感想已有独立栏目。新建条目时把 category 填为对应的栏目名。摄影作品可在 body 中混排照片与文字，生活感想可以只写文字，无需配图。
 
 ## 文件
