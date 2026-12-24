@@ -1,0 +1,74 @@
+:root{--paper:#f8f6ed;--ink:#182135;--blue:#224dc1;--line:#c5c7be;--serif:Baskerville,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(#425c8b1c .72px,transparent .95px);background-size:16px 16px;font:16px/1.75 system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;font:inherit;background:none;padding:0}
+a:hover,button:hover,em,.comma{color:var(--blue)}
+:focus-visible{outline:2px dashed var(--blue);outline-offset:5px}
+.wrap{width:min(84vw,1170px);margin:auto}
+header,nav,.brand,.actions,.caption,.sectionhead,footer,.resources,label{display:flex;align-items:center}
+header,footer,.sectionhead{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line)}
+.brand{font:bold italic 34px/1 var(--serif);letter-spacing:-1.5px}
+.brand span,nav a span,.sectionhead,.mono.tag,.resources,.under span,.demo .mono{color:var(--blue)}
+.brand img{margin-right:10px}
+nav{gap:clamp(18px,3vw,46px);font-size:14px;font-weight:500}
+.external{padding-left:32px;border-left:1px solid var(--line);font:16px var(--mono)}
+.opening{min-height:clamp(620px,calc(100svh - 152px),850px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 0 72px}
+.mono{font:12px/1.4 var(--mono);letter-spacing:1.25px}
+.tag{display:flex;align-items:center;font-weight:600}
+.tag i{width:31px;height:1px;background:currentColor;margin-right:13px}
+h1{font:normal clamp(82px,9.6vw,142px)/.93 var(--serif);letter-spacing:-.063em;margin:.28em 0 .36em -.035em}
+h1 em{display:inline-block;position:relative;padding-right:.05em}
+h1 svg{width:110%;position:absolute;bottom:-.16em;left:-.04em;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+p{font-size:16px;line-height:2;color:#454d5c}
+.hello p{font-size:clamp(16px,1.32vw,20px);letter-spacing:.04em}
+.actions{gap:30px;margin-top:34px;font-size:15px}
+.go{display:inline-flex;justify-content:center;align-items:center;background:var(--blue);color:white;padding:13px 24px;gap:24px;border-radius:4px;transition:transform .25s,background .25s}
+.go:hover{background:#163aa4;color:white;transform:translateY(-3px)}
+.go span,.under span{font:21px/1 var(--mono)}
+.under{display:inline-flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid #8792a1}
+.art{position:relative;display:grid;place-items:center;isolation:isolate}
+.orbit{position:absolute;width:122%;max-width:calc(58vw - 1px);overflow:visible;z-index:-2;stroke:var(--blue);opacity:.29;stroke-width:.85;fill:none}
+.polaroid{position:relative;display:block;width:clamp(320px,min(31vw,46svh),455px);padding:3% 3% 0;transform:rotate(4.5deg);background:#fffef8;box-shadow:2px 3px 4px #12204019,7px 17px 25px #19213a2b,0 0 1px #8e817c;transition:transform .45s}
+.polaroid:hover{transform:rotate(1.4deg) translateY(-6px);color:inherit}
+.polaroid:after{content:'';position:absolute;width:38%;height:6.7%;top:-2.5%;left:31%;background:repeating-linear-gradient(91deg,#eee0b68c 0 2px,#f8e9bd8c 3px 5px),#f3e8c975;transform:rotate(-10deg);clip-path:polygon(1% 0,100% 0,99% 22%,100% 37%,98% 63%,100% 77%,99% 100%,0 100%,1% 85%,0% 68%,1% 50%,0 40%,2% 25%,0 17%)}
+.print{position:relative}
+.print img{width:100%;height:auto;display:block}
+.shine{position:absolute;left:50%;top:17.83%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#fff2b2,#ffbd3d50 21%,transparent 66%);mix-blend-mode:screen;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2;transform:translate(-50%,-50%) scale(.6)}}
+.caption{padding:4% 0 5%;gap:10px;font:600 16px 'Songti SC',SimSun,serif;letter-spacing:.07em}
+.caption i{font:italic 19px/1.3 var(--serif);letter-spacing:0}
+.caption .mono{margin-left:auto;font-size:11px}
+.stamp{position:absolute;right:3%;top:3%;width:21%;background:var(--paper);border-radius:50%;fill:none;stroke:var(--blue);transform:rotate(18deg);pointer-events:none}
+.stamp text{stroke:none;fill:var(--blue);font:bold 11px var(--mono);letter-spacing:1px}
+.notes{border-top:1px solid var(--line)}
+.sectionhead{padding:22px 0}
+.date{color:#5d6575}
+.story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;padding:64px 0 104px}
+h2{font:normal 48px/1.2 'Songti SC',SimSun,var(--serif);margin:0}
+.sub{display:block;font:italic 28px/1.5 var(--serif);color:var(--blue);margin-bottom:24px}
+.resources{gap:22px;flex-wrap:wrap;font-size:14px;padding-top:12px}
+.resources a:hover,footer a:hover{text-decoration:underline}
+.demo{padding:30px;border:1px solid #224dc175;background:linear-gradient(#364d9810 1px,transparent 1px),linear-gradient(90deg,#364d9810 1px,transparent 1px),#f5f6f5;background-size:21px 21px}
+.demo svg{display:block;margin:25px auto;width:100%}
+label{gap:14px;font-size:14px;color:var(--blue)}
+input{min-width:0;flex:1;accent-color:var(--blue);cursor:ew-resize}
+output{font:15px var(--mono);min-width:3ch}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px}
+dialog{width:min(460px,90vw);background:var(--paper);color:inherit;border:1px solid var(--ink);padding:40px;box-shadow:6px 6px var(--blue)}
+dialog::backdrop{background:#1b273f66;backdrop-filter:blur(6px)}
+dialog h2{font:normal 39px/1.15 var(--serif);letter-spacing:-.04em;margin:10px 0}
+.close{position:absolute;right:22px;top:10px;font-size:30px}
+@media(max-width:950px){.wrap{width:88vw}.stamp{right:-3%}.actions{gap:18px}.go{gap:12px;padding:12px 17px}.polaroid{width:32vw}.caption i{font-size:15px}.caption{font-size:14px}.opening{min-height:550px}h1{font-size:9.9vw}.hello p{font-size:15px}.story{gap:5%}}
+@media(max-width:740px){
+header{height:69px}.brand{font-size:25px}.brand img{width:31px;height:31px;margin-right:6px}nav{font-size:13px;gap:16px}.external{font-size:13px;padding:0;border:0}
+.opening,.story{display:flex;flex-direction:column;align-items:stretch}
+.opening{padding:47px 0 63px;gap:56px}.mono{font-size:10px}.tag{letter-spacing:1px}.hello p{margin:25px 0 20px;line-height:1.8}
+h1{font-size:clamp(65px,17.6vw,93px);margin:.26em 0 .37em}.actions{margin:0;gap:22px;font-size:14px}.go{padding:11px 19px}
+.polaroid{width:min(69vw,345px);padding:2.8% 2.8% 0}.stamp{right:1%;width:min(21vw,94px)}.orbit{width:min(98vw,530px);max-width:none}.story{padding:26px 0 56px;gap:36px}
+h2{font-size:36px}.sub{font-size:23px}.story p{font-size:15px}.demo{padding:18px}.resources{gap:14px;font-size:13px}dialog{padding:27px}
+}
+@media(max-width:380px){nav{gap:10px}.caption i{font-size:13px}.actions{gap:16px}.brand img{width:24px}.caption .mono{letter-spacing:0}.hello p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
